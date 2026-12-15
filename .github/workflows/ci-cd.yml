@@ -15,5 +15,8 @@ jobs:
       - name: Check Bash script syntax
         run: bash -n guardian.sh
 
+      - name: Run automated tests
+        run: bash tests/test_release.sh
+
       - name: Display success message
         run: echo "Release Guardian validation completed!"
