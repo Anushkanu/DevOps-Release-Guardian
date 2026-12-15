@@ -1,0 +1,19 @@
+name: DevOps Release Guardian CI
+
+on:
+  push:
+    branches: ["main"]
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Check Bash script syntax
+        run: bash -n guardian.sh
+
+      - name: Display success message
+        run: echo "Release Guardian validation completed!"
